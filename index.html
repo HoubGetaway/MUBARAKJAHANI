@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUBARAK JAHANI Travel Agency - Customer Database</title>
+    <style>
+        :root {
+            --primary-color: #FFD700; /* Yellow */
+            --secondary-color: #00008B; /* Blue */
+            --accent-color: #FF4500; /* Orange */
+            --light-bg: #FFF8DC; /* Light yellow */
+            --dark-bg: #000033; /* Dark blue */
+            --text-light: #FFFFFF;
+            --text-dark: #333333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 20px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .form-container, .table-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: var(--accent-color);
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-container input {
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .edit-btn {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .customer-count {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--accent-color);
+        }
+
+        .language-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .language-toggle button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+
+        .language-toggle button.active {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+        }
+
+        .bilingual-text {
+            text-align: center;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-container, .table-container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MUBARAK JAHANI Travel Agency</h1>
+            <div class="subtitle" id="agency-subtitle">Customer Database System</div>
+        </header>
+
+        <div class="language-toggle">
+            <button id="englishBtn" class="active">English</button>
+            <button id="pashtoBtn">پښتو</button>
+        </div>
+
+        <div class="bilingual-text" id="welcome-text">
+            Welcome to our customer management system | زموږ د مشتریو مدیریت سیسټم ته ښه راغلاست
+        </div>
+
+        <!-- Add Customer Form -->
+        <div class="form-container">
+            <h2 class="section-title" id="form-title">Add New Customer</h2>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label for="name" id="name-label">Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="passport" id="passport-label">Passport Number</label>
+                    <input type="text" id="passport" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" id="phone-label">Phone Number</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="introducer" id="introducer-label">Customer Introducer</label>
+                    <input type="text" id="introducer">
+                </div>
+                
+                <div class="form-group">
+                    <label for="passportTime" id="passport-time-label">Passport Taking Time</label>
+                    <input type="date" id="passportTime" required>
+                </div>
+                
+                <button type="submit" class="btn" id="submit-btn">Add Customer</button>
+            </form>
+        </div>
+
+        <!-- Customer List -->
+        <div class="table-container">
+            <h2 class="section-title" id="list-title">Customer List</h2>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search by name, phone, or passport...">
+                <button class="btn" id="search-btn">Search</button>
+            </div>
+            
+            <div class="customer-count" id="customerCount">Total Customers: 0</div>
+            
+            <table id="customerTable">
+                <thead>
+                    <tr>
+                        <th id="name-header">Name</th>
+                        <th id="passport-header">Passport Number</th>
+                        <th id="phone-header">Phone Number</th>
+                        <th id="introducer-header">Introducer</th>
+                        <th id="passport-time-header">Passport Date</th>
+                        <th id="actions-header">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="customerTableBody">
+                    <!-- Customer data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="edit-title">Edit Customer</h2>
+                <form id="editForm">
+                    <input type="hidden" id="editId">
+                    <div class="form-group">
+                        <label for="editName" id="edit-name-label">Name</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPassport" id="edit-passport-label">Passport Number</label>
+                        <input type="text" id="editPassport" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPhone" id="edit-phone-label">Phone Number</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editIntroducer" id="edit-introducer-label">Customer Introducer</label>
+                        <input type="text" id="editIntroducer">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPassportTime" id="edit-passport-time-label">Passport Taking Time</label>
+                        <input type="date" id="editPassportTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" id="password-label">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success" id="save-btn">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="delete-title">Delete Customer</h2>
+                <p id="delete-message">Are you sure you want to delete this customer?</p>
+                <div class="form-group">
+                    <label for="deletePassword" id="delete-password-label">Password</label>
+                    <input type="password" id="deletePassword" required>
+                </div>
+                <button class="btn btn-warning" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 MUBARAK JAHANI Travel Agency. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Load customers from localStorage or initialize with sample data
+        let customers = JSON.parse(localStorage.getItem('customers')) || [
+            {
+                id: 1,
+                name: "Ahmad Khan",
+                passport: "P12345678",
+                phone: "+93 70 123 4567",
+                introducer: "Mohammad Ali",
+                passportTime: "2023-05-15"
+            },
+            {
+                id: 2,
+                name: "Fatima Rahimi",
+                passport: "P87654321",
+                phone: "+93 79 876 5432",
+                introducer: "Zahra Hussaini",
+                passportTime: "2023-06-20"
+            }
+        ];
+
+        // Function to save customers to localStorage
+        function saveCustomers() {
+            localStorage.setItem('customers', JSON.stringify(customers));
+        }
+
+        // DOM Elements
+        const customerForm = document.getElementById('customerForm');
+        const customerTableBody = document.getElementById('customerTableBody');
+        const customerCount = document.getElementById('customerCount');
+        const searchInput = document.getElementById('searchInput');
+        const editModal = document.getElementById('editModal');
+        const deleteModal = document.getElementById('deleteModal');
+        const editForm = document.getElementById('editForm');
+        const englishBtn = document.getElementById('englishBtn');
+        const pashtoBtn = document.getElementById('pashtoBtn');
+
+        // Language translations
+        const translations = {
+            en: {
+                agencySubtitle: "Customer Database System",
+                welcomeText: "Welcome to our customer management system | زموږ د مشتریو مدیریت سیسټم ته ښه راغلاست",
+                formTitle: "Add New Customer",
+                nameLabel: "Name",
+                passportLabel: "Passport Number",
+                phoneLabel: "Phone Number",
+                introducerLabel: "Customer Introducer",
+                passportTimeLabel: "Passport Taking Time",
+                submitBtn: "Add Customer",
+                listTitle: "Customer List",
+                searchPlaceholder: "Search by name, phone, or passport...",
+                searchBtn: "Search",
+                nameHeader: "Name",
+                passportHeader: "Passport Number",
+                phoneHeader: "Phone Number",
+                introducerHeader: "Introducer",
+                passportTimeHeader: "Passport Date",
+                actionsHeader: "Actions",
+                editTitle: "Edit Customer",
+                editNameLabel: "Name",
+                editPassportLabel: "Passport Number",
+                editPhoneLabel: "Phone Number",
+                editIntroducerLabel: "Customer Introducer",
+                editPassportTimeLabel: "Passport Taking Time",
+                passwordLabel: "Password",
+                saveBtn: "Save Changes",
+                deleteTitle: "Delete Customer",
+                deleteMessage: "Are you sure you want to delete this customer?",
+                deletePasswordLabel: "Password",
+                confirmDelete: "Delete",
+                editBtn: "Edit",
+                deleteBtn: "Delete"
+            },
+            ps: {
+                agencySubtitle: "د مشتریو ډاټابیس سیسټم",
+                welcomeText: "زموږ د مشتریو مدیریت سیسټم ته ښه راغلاست | Welcome to our customer management system",
+                formTitle: "نوی مشتری اضافه کړئ",
+                nameLabel: "نوم",
+                passportLabel: "د پاسپورت شمېره",
+                phoneLabel: "د تیلفون شمېره",
+                introducerLabel: "د مشتری معرفي کونکی",
+                passportTimeLabel: "د پاسپورت اخیستلو وخت",
+                submitBtn: "مشتری اضافه کړئ",
+                listTitle: "د مشتریو لیست",
+                searchPlaceholder: "د نوم، تیلفون یا پاسپورت له مخې لټون وکړئ...",
+                searchBtn: "لټون",
+                nameHeader: "نوم",
+                passportHeader: "د پاسپورت شمېره",
+                phoneHeader: "د تیلفون شمېره",
+                introducerHeader: "معرفی کونکی",
+                passportTimeHeader: "د پاسپورت نیټه",
+                actionsHeader: "عملیې",
+                editTitle: "مشتری تغیرول",
+                editNameLabel: "نوم",
+                editPassportLabel: "د پاسپورت شمېره",
+                editPhoneLabel: "د تیلفون شمېره",
+                editIntroducerLabel: "د مشتری معرفي کونکی",
+                editPassportTimeLabel: "د پاسپورت اخیستلو وخت",
+                passwordLabel: "رمز",
+                saveBtn: "بدلونونه خوندي کړئ",
+                deleteTitle: "مشتری حذف کړئ",
+                deleteMessage: "ایا تاسو ډاډه یاست چې دا مشتری حذف کړئ؟",
+                deletePasswordLabel: "رمز",
+                confirmDelete: "حذف کړئ",
+                editBtn: "تغیرول",
+                deleteBtn: "حذف کړئ"
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCustomers(customers);
+            updateCustomerCount();
+            
+            // Event listeners
+            customerForm.addEventListener('submit', addCustomer);
+            searchInput.addEventListener('input', handleSearch);
+            editForm.addEventListener('submit', saveEditedCustomer);
+            
+            // Modal event listeners
+            document.querySelector('#editModal .close').addEventListener('click', () => {
+                editModal.style.display = 'none';
+            });
+            
+            document.querySelector('#deleteModal .close').addEventListener('click', () => {
+                deleteModal.style.display = 'none';
+            });
+            
+            document.getElementById('confirmDelete').addEventListener('click', confirmDeleteCustomer);
+            
+            // Language toggle
+            englishBtn.addEventListener('click', () => switchLanguage('en'));
+            pashtoBtn.addEventListener('click', () => switchLanguage('ps'));
+        });
+
+        // Add new customer
+        function addCustomer(e) {
+            e.preventDefault();
+            
+            const newCustomer = {
+                id: Date.now(), // Unique ID
+                name: document.getElementById('name').value,
+                passport: document.getElementById('passport').value,
+                phone: document.getElementById('phone').value,
+                introducer: document.getElementById('introducer').value,
+                passportTime: document.getElementById('passportTime').value
+            };
+            
+            customers.push(newCustomer);
+            saveCustomers();
+            renderCustomers(customers);
+            updateCustomerCount();
+            
+            // Reset form
+            customerForm.reset();
+            
+            // Show success message
+            alert(currentLang === 'en' ? 'Customer added successfully!' : 'مشتری په بریالیتوب سره اضافه شو!');
+        }
+
+        // Render customers table
+        function renderCustomers(customersArray) {
+            customerTableBody.innerHTML = '';
+            
+            if (customersArray.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="6" style="text-align: center;">${currentLang === 'en' ? 'No customers found' : 'هیڅ مشتری ونه موندل شو'}</td>
+                `;
+                customerTableBody.appendChild(row);
+                return;
+            }
+            
+            customersArray.forEach(customer => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${customer.name}</td>
+                    <td>${customer.passport}</td>
+                    <td>${customer.phone}</td>
+                    <td>${customer.introducer || '-'}</td>
+                    <td>${formatDate(customer.passportTime)}</td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit-btn" onclick="openEditModal(${customer.id})">${currentLang === 'en' ? translations.en.editBtn : translations.ps.editBtn}</button>
+                        <button class="action-btn delete-btn" onclick="openDeleteModal(${customer.id})">${currentLang === 'en' ? translations.en.deleteBtn : translations.ps.deleteBtn}</button>
+                    </td>
+                `;
+                customerTableBody.appendChild(row);
+            });
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Update customer count
+        function updateCustomerCount() {
+            customerCount.textContent = `${currentLang === 'en' ? 'Total Customers:' : 'ټول مشتریان:'} ${customers.length}`;
+        }
+
+        // Handle search
+        function handleSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                renderCustomers(customers);
+                return;
+            }
+            
+            const filteredCustomers = customers.filter(customer => 
+                customer.name.toLowerCase().includes(searchTerm) ||
+                customer.phone.includes(searchTerm) ||
+                customer.passport.toLowerCase().includes(searchTerm)
+            );
+            
+            renderCustomers(filteredCustomers);
+        }
+
+        // Open edit modal
+        function openEditModal(id) {
+            const customer = customers.find(c => c.id === id);
+            if (!customer) return;
+            
+            document.getElementById('editId').value = customer.id;
+            document.getElementById('editName').value = customer.name;
+            document.getElementById('editPassport').value = customer.passport;
+            document.getElementById('editPhone').value = customer.phone;
+            document.getElementById('editIntroducer').value = customer.introducer || '';
+            document.getElementById('editPassportTime').value = customer.passportTime;
+            
+            editModal.style.display = 'flex';
+        }
+
+        // Save edited customer
+        function saveEditedCustomer(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            if (password !== 'HANZALH.1') {
+                alert(currentLang === 'en' ? 'Incorrect password!' : 'غلط رمز!');
+                return;
+            }
+            
+            const id = parseInt(document.getElementById('editId').value);
+            const customerIndex = customers.findIndex(c => c.id === id);
+            
+            if (customerIndex !== -1) {
+                customers[customerIndex] = {
+                    id: id,
+                    name: document.getElementById('editName').value,
+                    passport: document.getElementById('editPassport').value,
+                    phone: document.getElementById('editPhone').value,
+                    introducer: document.getElementById('editIntroducer').value,
+                    passportTime: document.getElementById('editPassportTime').value
+                };
+                
+                saveCustomers();
+                renderCustomers(customers);
+                editModal.style.display = 'none';
+                document.getElementById('password').value = ''; // Clear password field
+                
+                alert(currentLang === 'en' ? 'Customer updated successfully!' : 'مشتری په بریالیتوب سره تازه شو!');
+            }
+        }
+
+        // Open delete modal
+        function openDeleteModal(id) {
+            window.currentDeleteId = id; // Store ID in global variable
+            deleteModal.style.display = 'flex';
+        }
+
+        // Confirm delete customer
+        function confirmDeleteCustomer() {
+            const password = document.getElementById('deletePassword').value;
+            if (password !== 'HANZALH.1') {
+                alert(currentLang === 'en' ? 'Incorrect password!' : 'غلط رمز!');
+                return;
+            }
+            
+            const index = customers.findIndex(c => c.id === window.currentDeleteId);
+            if (index !== -1) {
+                customers.splice(index, 1);
+                saveCustomers();
+                renderCustomers(customers);
+                updateCustomerCount();
+                deleteModal.style.display = 'none';
+                document.getElementById('deletePassword').value = ''; // Clear password field
+                
+                alert(currentLang === 'en' ? 'Customer deleted successfully!' : 'مشتری په بریالیتوب سره حذف شو!');
+            }
+        }
+
+        // Switch language
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Update button states
+            englishBtn.classList.toggle('active', lang === 'en');
+            pashtoBtn.classList.toggle('active', lang === 'ps');
+            
+            // Update text elements
+            document.getElementById('agency-subtitle').textContent = translations[lang].agencySubtitle;
+            document.getElementById('welcome-text').innerHTML = translations[lang].welcomeText;
+            document.getElementById('form-title').textContent = translations[lang].formTitle;
+            document.getElementById('name-label').textContent = translations[lang].nameLabel;
+            document.getElementById('passport-label').textContent = translations[lang].passportLabel;
+            document.getElementById('phone-label').textContent = translations[lang].phoneLabel;
+            document.getElementById('introducer-label').textContent = translations[lang].introducerLabel;
+            document.getElementById('passport-time-label').textContent = translations[lang].passportTimeLabel;
+            document.getElementById('submit-btn').textContent = translations[lang].submitBtn;
+            document.getElementById('list-title').textContent = translations[lang].listTitle;
+            document.getElementById('searchInput').placeholder = translations[lang].searchPlaceholder;
+            document.getElementById('search-btn').textContent = translations[lang].searchBtn;
+            document.getElementById('name-header').textContent = translations[lang].nameHeader;
+            document.getElementById('passport-header').textContent = translations[lang].passportHeader;
+            document.getElementById('phone-header').textContent = translations[lang].phoneHeader;
+            document.getElementById('introducer-header').textContent = translations[lang].introducerHeader;
+            document.getElementById('passport-time-header').textContent = translations[lang].passportTimeHeader;
+            document.getElementById('actions-header').textContent = translations[lang].actionsHeader;
+            document.getElementById('edit-title').textContent = translations[lang].editTitle;
+            document.getElementById('edit-name-label').textContent = translations[lang].editNameLabel;
+            document.getElementById('edit-passport-label').textContent = translations[lang].editPassportLabel;
+            document.getElementById('edit-phone-label').textContent = translations[lang].editPhoneLabel;
+            document.getElementById('edit-introducer-label').textContent = translations[lang].editIntroducerLabel;
+            document.getElementById('edit-passport-time-label').textContent = translations[lang].editPassportTimeLabel;
+            document.getElementById('password-label').textContent = translations[lang].passwordLabel;
+            document.getElementById('save-btn').textContent = translations[lang].saveBtn;
+            document.getElementById('delete-title').textContent = translations[lang].deleteTitle;
+            document.getElementById('delete-message').textContent = translations[lang].deleteMessage;
+            document.getElementById('delete-password-label').textContent = translations[lang].deletePasswordLabel;
+            document.getElementById('confirmDelete').textContent = translations[lang].confirmDelete;
+            
+            // Update table buttons
+            const editButtons = document.querySelectorAll('.edit-btn');
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            
+            editButtons.forEach(btn => {
+                btn.textContent = translations[lang].editBtn;
+            });
+            
+            deleteButtons.forEach(btn => {
+                btn.textContent = translations[lang].deleteBtn;
+            });
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target === editModal) {
+                editModal.style.display = 'none';
+            }
+            if (event.target === deleteModal) {
+                deleteModal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
